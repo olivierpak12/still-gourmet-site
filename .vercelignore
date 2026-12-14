@@ -1,0 +1,13 @@
+# Upload only the static website. The backend lives on Convex.
+node_modules
+convex
+.env*
+package.json
+package-lock.json
+*.md
+.gitignore
+.agents
+.claude
+.convex
+skills-lock.json
+scripts

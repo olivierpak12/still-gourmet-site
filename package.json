@@ -1,0 +1,17 @@
+{
+  "name": "still-gourmet-site",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "convex dev",
+    "deploy": "convex deploy",
+    "seed": "convex run menu:seed",
+    "vendor": "node -e \"require('fs').copyFileSync('node_modules/convex/dist/browser.bundle.js','js/vendor/convex.js')\"",
+    "postinstall": "npm run vendor",
+    "env:push": "node scripts/push-admin-env.mjs"
+  },
+  "dependencies": {
+    "convex": "^1.51.2"
+  }
+}

@@ -1,0 +1,14 @@
+# Dependencies
+node_modules/
+
+# Secrets and local settings (never commit)
+.env
+.env.*
+!.env.example
+
+# Local tool folders
+.vercel/
+.convex/
+.claude/
+.agents/
+skills-lock.json
