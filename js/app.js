@@ -22,6 +22,12 @@
   const rwf = (n) => `RWF ${Number(n).toLocaleString("en-US")}`;
   const esc = (s) =>
     String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
+  // Photo of the dish, or a designed placeholder (initial + name) when there is no photo yet.
+  const initial = (name) => esc(String(name).trim().charAt(0).toUpperCase());
+  const dishImage = (d, { large = false } = {}) =>
+    d.image
+      ? `<img src="${esc(d.image)}" ${large ? 'loading="lazy" ' : ""}alt="${large ? esc(d.name) : ""}" style="object-position:${esc(d.imagePosition || "50% 50%")}">`
+      : `<div class="dish-placeholder${large ? " is-large" : ""}" ${large ? `role="img" aria-label="${esc(d.name)}"` : 'aria-hidden="true"'}><span>${initial(d.name)}</span>${large ? `<small>${esc(d.name)}</small>` : ""}</div>`;
   const errorText = (err) =>
     (err && typeof err.data === "string" && err.data) ||
     "Something went wrong. Please try again, or order on WhatsApp.";
@@ -59,7 +65,7 @@
         (d) => `
       <article class="menu-card${d.available ? "" : " is-soldout"}">
         <div class="menu-img">
-          <img src="${esc(d.image)}" loading="lazy" alt="${esc(d.name)}" style="object-position:${esc(d.imagePosition || "50% 50%")}">
+          ${dishImage(d, { large: true })}
           ${d.available ? (d.tag ? `<span class="tag">${esc(d.tag)}</span>` : "") : `<span class="tag tag-muted">Sold out today</span>`}
         </div>
         <div class="menu-body">
@@ -103,7 +109,7 @@
         const qty = cart[d._id] || 0;
         return `
         <li class="dish${qty ? " is-selected" : ""}${d.available ? "" : " is-soldout"}">
-          <img src="${esc(d.image)}" alt="" style="object-position:${esc(d.imagePosition || "50% 50%")}">
+          ${dishImage(d)}
           <div class="dish-info"><strong>${esc(d.name)}</strong><span>${d.available ? rwf(d.price) : "Sold out today"}</span></div>
           ${
             d.available

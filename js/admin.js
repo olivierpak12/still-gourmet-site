@@ -255,7 +255,7 @@
         ? `<div class="dish-row editing" data-id="${d._id}"></div>`
         : `
       <div class="dish-row${d.available ? "" : " off"}" data-id="${d._id}">
-        <img src="${esc(d.image)}" alt="" style="object-position:${esc(d.imagePosition || "50% 50%")}">
+        ${d.image ? `<img src="${esc(d.image)}" alt="" style="object-position:${esc(d.imagePosition || "50% 50%")}">` : `<div class="dish-placeholder" aria-hidden="true"><span>${esc(d.name.charAt(0).toUpperCase())}</span></div>`}
         <div class="dish-row-info">
           <strong>${esc(d.name)} ${d.tag ? `<span class="pill">${esc(d.tag)}</span>` : ""}</strong>
           <span class="muted">${esc(d.description)}</span>
@@ -271,7 +271,7 @@
     const slot = box.querySelector(".editing");
     if (slot) {
       const form = tpl.content.firstElementChild.cloneNode(true);
-      const d = menu.find((x) => x._id === editing) || { available: true, image: "images/nyoki-pomodoro.jpg", price: 12000, sortOrder: menu.length + 1 };
+      const d = menu.find((x) => x._id === editing) || { available: true, image: "", price: 12000, sortOrder: menu.length + 1 };
       for (const k of ["name", "price", "tag", "sortOrder", "description", "image", "imagePosition"]) form.elements[k].value = d[k] ?? "";
       form.elements.available.checked = d.available;
       if (editing === "new") form.querySelector("[data-delete]").remove();
